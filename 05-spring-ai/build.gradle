@@ -23,6 +23,8 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // Spring Boot 4 ships the @WebMvcTest slice in its own module.
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation platform("org.springframework.ai:spring-ai-bom:2.0.0-M4")
@@ -34,6 +36,9 @@ dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // Lets the test suite boot without Docker or a running MySQL instance.
+    testRuntimeOnly 'com.h2database:h2'
 }
 
 tasks.named('test') {
